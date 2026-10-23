@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react'
-import type { Kind } from '../problems/types'
+import { KIND_LABELS, type Kind } from '../problems/types'
 
 export type Attempt = {
   problemId: string
@@ -90,11 +90,39 @@ export function exportProgress(): string {
   return JSON.stringify({ app: 'promptcode', version: 1, attempts }, null, 2)
 }
 
+// Imported entries get persisted and the progress page reads every field, so one
+// hand-edited or truncated attempt would otherwise break that page on every load.
+function isAttempt(a: unknown): a is Attempt {
+  if (!a || typeof a !== 'object') return false
+  const x = a as Record<string, unknown>
+  return (
+    typeof x.problemId === 'string' &&
+    typeof x.kind === 'string' &&
+    Object.hasOwn(KIND_LABELS, x.kind) &&
+    (x.mode === 'drill' || x.mode === 'interview') &&
+    Number.isFinite(x.at) &&
+    Number.isFinite(x.score) &&
+    Array.isArray(x.missed) &&
+    x.missed.every((m) => typeof m === 'string')
+  )
+}
+
 export function importProgress(json: string): number {
-  const data = JSON.parse(json) as { app?: string; attempts?: Attempt[] }
-  if (data.app !== 'promptcode' || !Array.isArray(data.attempts)) throw new Error("That file isn't a PromptCode export.")
+  let data: { app?: string; attempts?: unknown[] }
+  try {
+    data = JSON.parse(json)
+  } catch {
+    throw new Error("That file isn't valid JSON.")
+  }
+  if (data?.app !== 'promptcode' || !Array.isArray(data.attempts)) throw new Error("That file isn't a PromptCode export.")
   const seen = new Set(attempts.map((a) => `${a.problemId}:${a.at}`))
-  const fresh = data.attempts.filter((a) => !seen.has(`${a.problemId}:${a.at}`))
+  const fresh: Attempt[] = []
+  for (const a of data.attempts.filter(isAttempt)) {
+    const key = `${a.problemId}:${a.at}`
+    if (seen.has(key)) continue
+    seen.add(key)
+    fresh.push(a)
+  }
   write([...attempts, ...fresh].sort((a, b) => a.at - b.at))
   return fresh.length
 }
