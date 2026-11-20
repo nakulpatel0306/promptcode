@@ -2,6 +2,8 @@
 
 LeetCode-style practice for coding interviews where AI is allowed.
 
+**[Open it in your browser](https://nakulpatel0306.github.io/promptcode/)**
+
 Companies like Meta and Canva now run rounds where you work alongside an AI, and they grade
 how you specify, steer and verify, not whether you can type a solution from memory.
 PromptCode drills exactly that. You direct an AI in plain words, the code it writes runs
@@ -13,7 +15,7 @@ against hidden tests, and the report names the exact case you forgot to mention.
   and `ignore` for config checks, Bun (package manager and tests)
 - **Runs on:** your own Anthropic or OpenAI API key, straight from the browser; no backend
   or account
-- **State:** Actively maintained; not hosted yet, so run it locally
+- **State:** Actively maintained; hosted on GitHub Pages, deployed on every push to `main`
 
 ## Features
 
@@ -121,6 +123,14 @@ Needs [Bun](https://bun.sh), and an Anthropic or OpenAI API key to use the AI.
    bun run lint
    bun run build    # typecheck and production build
    ```
+
+## Deploying
+
+`.github/workflows/pages.yml` runs the tests, builds and publishes `dist` to GitHub Pages on
+every push to `main` (or by hand from the Actions tab). Production builds use the
+`/promptcode/` base path, and the build copies `index.html` to `404.html` so deep links
+like `/promptcode/problems/<id>` load the app instead of GitHub's 404 page. To serve it
+from a different repo name or domain, change `base` in `vite.config.ts`.
 
 ## Contributing
 
