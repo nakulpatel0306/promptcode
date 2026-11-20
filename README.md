@@ -140,3 +140,7 @@ Each problem is one file under `src/problems/<kind>/`, registered in that folder
 `index.ts`. Tested problems ship a reference solution that must pass every hidden test and
 a naive solution that must fail the categories it is meant to catch; see the `*.test.ts`
 file next to each set.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
