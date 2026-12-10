@@ -1,10 +1,10 @@
-import { CircleCheck, CircleDashed, CircleX } from 'lucide-react'
+import { Circle, CircleCheck, CircleDashed, CircleX } from 'lucide-react'
 import type { ProblemStatus } from '../lib/progress'
 
 export function StatusIcon({ status, size = 16 }: { status: ProblemStatus; size?: number }) {
   if (status === 'solved') return <CircleCheck size={size} className="status-icon solved" aria-label="Solved" />
   if (status === 'attempted') return <CircleDashed size={size} className="status-icon attempted" aria-label="Attempted" />
-  return <span className="status-icon" style={{ width: size, height: size }} aria-hidden="true" />
+  return <Circle size={size} className="status-icon new" aria-label="Not started" />
 }
 
 export function PassMark({ passed, size = 16 }: { passed: boolean; size?: number }) {
