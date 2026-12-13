@@ -7,10 +7,12 @@ import { problemStatus, useAttempts } from '../lib/progress'
 import { problems } from '../problems'
 import { KIND_LABELS } from '../problems/types'
 import { NotFound } from './NotFound'
+import { useTitle } from '../lib/title'
 
 export function Company() {
   const { slug } = useParams()
   const company = findCompany(slug)
+  useTitle(company && `${company.name} interview`)
   const attempts = useAttempts()
   if (!company) return <NotFound />
 

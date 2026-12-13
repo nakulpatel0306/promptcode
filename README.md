@@ -9,10 +9,13 @@ how you specify, steer and verify, not whether you can type a solution from memo
 PromptCode drills exactly that. You direct an AI in plain words, the code it writes runs
 against hidden tests, and the report names the exact case you forgot to mention.
 
+![The home page: the headline and a replay of a Parse a Duration drill run against 23 hidden tests](docs/home.png)
+
 ## At a Glance
 
 - **Stack:** TypeScript, React, React Router, Vite, the Anthropic and OpenAI SDKs, js-yaml
   and `ignore` for config checks, Bun (package manager and tests)
+- **Platforms:** any modern browser, desktop or phone
 - **Runs on:** your own Anthropic or OpenAI API key, straight from the browser; no backend
   or account
 - **State:** Actively maintained; hosted on GitHub Pages, deployed on every push to `main`
@@ -31,6 +34,13 @@ against hidden tests, and the report names the exact case you forgot to mention.
   the interviewer, and a hire or no-hire scorecard
 - **Company formats:** what Meta, Canva, Shopify, Google, HackerRank's AI interviewer and
   CodeSignal assessments are reported to run, each with a matching mock interview preset
+- **The case for it, with sources:** the home page lays out how the job changed, the four
+  skills an AI can't cover for you, and what controlled studies (GitHub, METR, Anthropic,
+  Stanford) and the Stack Overflow survey found about developers working with AI
+- **A live replay on the home page:** a typical first prompt for Parse a Duration, the code
+  an AI writes from it run against the problem's real hidden tests, the report, and the
+  rewrite that fixes each miss. The test suite checks that the replayed code misses exactly
+  what the page says it does
 - **Progress:** solved problems, best scores and a day streak, exportable as JSON
 - **Guides:** six short reads, from how AI-allowed interviews work to prompting for CI/CD
   and Docker
@@ -91,10 +101,12 @@ changed in settings. Progress can be exported and imported as JSON.
 │   │   ├── config.ts      # Parses and checks YAML, .gitignore and Dockerfiles
 │   │   ├── review.ts      # Scores flagged lines in Review it
 │   │   ├── promptLint.ts  # Instant checks for vague prompts
+│   │   ├── demo.ts        # The drill the home page replays
 │   │   ├── progress.ts    # Attempts, streaks, export and import
 │   │   └── settings.ts    # Provider, keys and models in local storage
 │   ├── workspaces/        # Drill and interview screens for each problem type
 │   ├── pages/             # Home, Problems, Interview, Companies, Progress, Learn
+│   │   └── home/          # The landing page's sections and the research findings
 │   ├── components/        # Chat, code view, test report, prompt review, settings
 │   ├── companies/         # Company interview formats and presets
 │   ├── learn/             # Guides

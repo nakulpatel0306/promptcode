@@ -4,10 +4,12 @@ import { RichText } from '../components/RichText'
 import { findGuide, guides } from '../learn/guides'
 import { KIND_LABELS } from '../problems/types'
 import { NotFound } from './NotFound'
+import { useTitle } from '../lib/title'
 
 export function Guide() {
   const { slug } = useParams()
   const guide = findGuide(slug)
+  useTitle(guide?.title)
   if (!guide) return <NotFound />
   const next = guides[guides.indexOf(guide) + 1]
 

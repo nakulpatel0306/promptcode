@@ -1,7 +1,9 @@
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
+import { useTitle } from '../lib/title'
 
 export function NotFound() {
+  useTitle('Page not found')
   return (
     <main className="narrow center-block">
       <h1>Nothing here</h1>

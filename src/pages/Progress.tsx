@@ -4,6 +4,7 @@ import { Link } from 'react-router'
 import { exportProgress, importProgress, isSolved, resetProgress, streak, useAttempts, type Attempt } from '../lib/progress'
 import { findProblem, problems } from '../problems'
 import { KIND_LABELS, type Kind } from '../problems/types'
+import { useTitle } from '../lib/title'
 
 function missedLabel(a: Attempt, id: string): string | null {
   const p = findProblem(a.problemId)
@@ -14,6 +15,7 @@ function missedLabel(a: Attempt, id: string): string | null {
 }
 
 export function Progress() {
+  useTitle('Your progress')
   const attempts = useAttempts()
   const fileInput = useRef<HTMLInputElement>(null)
   const [message, setMessage] = useState<string | null>(null)

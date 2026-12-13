@@ -4,10 +4,12 @@ import { DesignWorkspace } from '../workspaces/DesignWorkspace'
 import { ReviewWorkspace } from '../workspaces/ReviewWorkspace'
 import { TestedWorkspace } from '../workspaces/TestedWorkspace'
 import { NotFound } from './NotFound'
+import { useTitle } from '../lib/title'
 
 export function ProblemPage() {
   const { id } = useParams()
   const problem = findProblem(id)
+  useTitle(problem?.title)
   if (!problem) return <NotFound />
 
   // Keyed by id so moving between problems starts a fresh session.

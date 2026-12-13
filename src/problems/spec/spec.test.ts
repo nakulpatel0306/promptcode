@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test'
+import { demoCode, demoMisses } from '../../lib/demo'
 import { failingCategories, failingExamples } from '../testing'
 import type { SpecProblem } from '../types'
 import { compareVersions } from './compareVersions'
@@ -30,6 +31,9 @@ function parseDuration(input) {
   for (const [, n, u] of s.matchAll(/(\\d+(?:\\.\\d+)?)([hms])/g)) total += parseFloat(n) * mult[u]
   return total
 }`,
+    // Also the code replayed on the home page.
+    naive: demoCode,
+    naiveMisses: demoMisses,
   },
   {
     problem: splitBill,

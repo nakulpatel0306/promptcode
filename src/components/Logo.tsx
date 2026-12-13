@@ -15,7 +15,7 @@ export function LogoMark({ size = 24 }: { size?: number }) {
 export function Logo() {
   return (
     <span className="logo-lockup">
-      <LogoMark />
+      <LogoMark size={27} />
       <span className="wordmark">
         prompt<span>code</span>
       </span>

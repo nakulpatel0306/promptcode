@@ -20,10 +20,12 @@ type Props = {
   onSend: (text: string) => Promise<boolean>
   // Rendered instead of the header pill, e.g. tabs once the drill is submitted.
   headerExtra?: ReactNode
+  // A first message drafted elsewhere, like the home page's try-it box.
+  initialDraft?: string
 }
 
-export function Chat({ messages, turnsLeft, sending, locked, error, allowCode, title = 'Direct the AI', intro, checklist, onSend, headerExtra }: Props) {
-  const [draft, setDraft] = useState('')
+export function Chat({ messages, turnsLeft, sending, locked, error, allowCode, title = 'Direct the AI', intro, checklist, onSend, headerExtra, initialDraft = '' }: Props) {
+  const [draft, setDraft] = useState(initialDraft)
   const endRef = useRef<HTMLDivElement>(null)
   const isFirst = !messages.some((m) => m.role === 'user')
   const hasCode = !allowCode && containsCode(draft)

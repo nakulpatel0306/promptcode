@@ -5,6 +5,7 @@ import { DifficultyBadge } from '../components/Brief'
 import { problemStatus, useAttempts, type ProblemStatus } from '../lib/progress'
 import { problems } from '../problems'
 import { KIND_LABELS, type Difficulty, type Kind } from '../problems/types'
+import { useTitle } from '../lib/title'
 
 const KIND_HINTS: Record<Kind, string> = {
   spec: 'Describe a function in words; hidden tests grade it',
@@ -17,6 +18,7 @@ const KIND_HINTS: Record<Kind, string> = {
 
 
 export function Problems() {
+  useTitle('Problems')
   const attempts = useAttempts()
   const [params, setParams] = useSearchParams()
   const fromUrl = params.get('kind')

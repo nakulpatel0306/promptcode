@@ -9,6 +9,7 @@ import { useSettings } from '../lib/settings'
 import { chatProblems, findProblem } from '../problems'
 import { KIND_LABELS, type ChatProblem } from '../problems/types'
 import { InterviewSession } from '../workspaces/InterviewSession'
+import { useTitle } from '../lib/title'
 
 const DURATIONS = [20, 30, 45, 60]
 const RANDOM = 'random'
@@ -29,6 +30,7 @@ const STAGES = [
 ]
 
 export function Interview() {
+  useTitle('Mock interview')
   const settings = useSettings()
   const openSettings = useOpenSettings()
   const attempts = useAttempts()

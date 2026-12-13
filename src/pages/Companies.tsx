@@ -1,8 +1,10 @@
 import { ArrowRight, Info } from 'lucide-react'
 import { Link } from 'react-router'
 import { companies, NO_AI_NOTE } from '../companies/companies'
+import { useTitle } from '../lib/title'
 
 export function Companies() {
+  useTitle('Company formats')
   const hiring = companies.filter((c) => c.type === 'company')
   const platforms = companies.filter((c) => c.type === 'platform')
 

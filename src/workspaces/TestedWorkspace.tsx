@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useSearchParams } from 'react-router'
 import { Brief } from '../components/Brief'
 import { Chat } from '../components/Chat'
 import { CodeView } from '../components/CodeView'
@@ -56,6 +57,7 @@ export function TestedWorkspace({ problem }: { problem: ChatProblem }) {
   const { submission } = session
   const [attemptAt, setAttemptAt] = useState<number | null>(null)
   const [tab, setTab] = useState<'review' | 'chat'>('review')
+  const [params] = useSearchParams()
 
   async function submit() {
     const result = await session.submit()
@@ -157,6 +159,7 @@ export function TestedWorkspace({ problem }: { problem: ChatProblem }) {
             onSend={session.send}
             title={submission ? 'Your prompting' : 'Direct the AI'}
             headerExtra={tabs || undefined}
+            initialDraft={params.get('draft') ?? ''}
           />
         )}
       </main>

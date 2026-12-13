@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { guides, type GuideEntry } from '../learn/guides'
 import { KIND_LABELS } from '../problems/types'
+import { useTitle } from '../lib/title'
 
 const TOPICS = ['All', 'Interviews', 'Prompting', 'Verification', 'DevOps', 'Design'] as const
 
@@ -26,6 +27,7 @@ function PracticeLinks({ guide }: { guide: GuideEntry }) {
 }
 
 export function Learn() {
+  useTitle('Learn')
   const [topic, setTopic] = useState<(typeof TOPICS)[number]>('All')
   const [featured, ...rest] = guides
   const visible = (topic === 'All' ? rest : guides.filter((g) => g.topic === topic)).filter((g) => topic !== 'All' || g !== featured)
