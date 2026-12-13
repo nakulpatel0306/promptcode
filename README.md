@@ -14,7 +14,8 @@ against hidden tests, and the report names the exact case you forgot to mention.
 ## At a Glance
 
 - **Stack:** TypeScript, React, React Router, Vite, the Anthropic and OpenAI SDKs, js-yaml
-  and `ignore` for config checks, Bun (package manager and tests)
+  and `ignore` for config checks, Lenis for smooth scrolling on the home page, Bun (package
+  manager and tests)
 - **Platforms:** any modern browser, desktop or phone
 - **Runs on:** your own Anthropic or OpenAI API key, straight from the browser; no backend
   or account
@@ -41,6 +42,9 @@ against hidden tests, and the report names the exact case you forgot to mention.
   an AI writes from it run against the problem's real hidden tests, the report, and the
   rewrite that fixes each miss. The test suite checks that the replayed code misses exactly
   what the page says it does
+- **Try it from the home page:** write your own first message for the same drill, see which
+  of its ten edge cases it names (a rough keyword check), then send it straight into the
+  real drill, where the code is run against the hidden tests
 - **Progress:** solved problems, best scores and a day streak, exportable as JSON
 - **Guides:** six short reads, from how AI-allowed interviews work to prompting for CI/CD
   and Docker
